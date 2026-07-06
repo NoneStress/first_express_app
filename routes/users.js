@@ -14,6 +14,5 @@ router.get("/:id", getUserById)
 router.post("/", createUser)
 
 router.put("/:id", modifyUser)
-export default router;
 
-newId = db.reduce((prev, curr) => prev.id < curr ? curr : prev, db[0]).id +1
+export default router;
