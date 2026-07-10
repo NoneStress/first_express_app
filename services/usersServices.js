@@ -34,3 +34,19 @@ export function createNewUser(data){
     // Finalement retourner le nouvel utiilisateur
     return user
 }
+
+export function deleteUser(id){
+    if(!id){
+        throw new Error("the id is missing")
+    }
+
+    const userIndex = db.findIndex( u => u.id === id)
+
+    if(userIndex === -1){
+        throw new Error("User not found")
+    }
+
+    const delatedUser = db.splice(userIndex, 1)
+
+    return delatedUser
+}

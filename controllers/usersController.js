@@ -64,3 +64,16 @@ export function modifyUser(req, res){
         userToModify
     })
 }
+
+export function deleteUserById(req,res){
+    try {
+        const id = Number(req.params.id)
+        
+        const deleted = deleteUser(id)
+    
+        res.status(200).jon(deleted)    
+    } catch (error) {
+        console.log(error)
+    }
+}
+
